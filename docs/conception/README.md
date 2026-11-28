@@ -4,55 +4,55 @@ Ce dossier garde la conception du projet : le diagramme de classes, tenu à jour
 
 ## Diagramme de classes visé (après E5)
 
-C'est une cible, pas une obligation : il sera rediscuté à chaque étape. Il est écrit en Mermaid, que GitHub et Obsidian affichent directement.
+C'est une cible, pas une obligation : il sera rediscuté à chaque étape. Il est écrit en Mermaid, que GitHub et Obsidian affichent directement. Les noms sont en anglais, comme dans le code (voir le lexique de `CONTRIBUTING.md`).
 
 ```mermaid
 classDiagram
-    class Monde {
-        -Case[,] cases
-        +int Largeur
-        +int Hauteur
-        +AvancerUnTour()
+    class World {
+        -Cell[,] _cells
+        +int Width
+        +int Height
+        +NextTurn()
     }
-    class Case {
+    class Cell {
         +int X
         +int Y
-        +Herbe? Herbe
+        +Grass? Grass
         +Animal? Occupant
     }
-    class EtreVivant {
+    class LivingBeing {
         <<abstract>>
-        +bool EstVivant
-        +Agir(Monde monde)*
+        +bool IsAlive
+        +Act(World world)*
     }
-    class Herbe {
-        +int Quantite
-        +Pousser()
+    class Grass {
+        +int Quantity
+        +Grow()
     }
     class Animal {
         <<abstract>>
-        -int energie
-        +int Energie
-        +SeDeplacer(Monde monde)
-        +Manger(IMangeable proie)
+        -int _energy
+        +int Energy
+        +Move(World world)
+        +Eat(IEdible food)
     }
-    class Lapin
-    class Renard
-    class IMangeable {
+    class Rabbit
+    class Fox
+    class IEdible {
         <<interface>>
-        +int ValeurNutritive
-        +EtreMange()
+        +int NutritionalValue
+        +BeEaten()
     }
 
-    Monde "1" *-- "*" Case
-    Case o-- "0..1" Herbe
-    Case o-- "0..1" Animal
-    EtreVivant <|-- Herbe
-    EtreVivant <|-- Animal
-    Animal <|-- Lapin
-    Animal <|-- Renard
-    IMangeable <|.. Herbe
-    IMangeable <|.. Lapin
+    World "1" *-- "*" Cell
+    Cell o-- "0..1" Grass
+    Cell o-- "0..1" Animal
+    LivingBeing <|-- Grass
+    LivingBeing <|-- Animal
+    Animal <|-- Rabbit
+    Animal <|-- Fox
+    IEdible <|.. Grass
+    IEdible <|.. Rabbit
 ```
 
 ## Notes de conception

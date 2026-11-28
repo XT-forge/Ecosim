@@ -9,8 +9,12 @@ Le projet sert aussi de fil rouge pour apprendre le C# et la programmation objet
 ## Prérequis
 
 - [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0)
-- Un éditeur : Visual Studio Community 2026, Rider ou VS Code avec l'extension C# Dev Kit
+- Visual Studio Community 2026, avec la charge de travail « Développement .NET Desktop » (l'éditeur commun de l'équipe)
 - Git
+
+## Ouvrir le projet
+
+Ouvrir la solution `Ecosim.slnx` dans Visual Studio, puis `Ctrl+F5` pour lancer, ou l'Explorateur de tests pour les tests. Les commandes équivalentes, utilisées aussi par la CI, sont ci-dessous.
 
 ## Lancer le projet
 
@@ -40,7 +44,7 @@ dotnet test
 |---|---|
 | E1 | Une grille où l'herbe pousse, affichée en console |
 | E2 | Un lapin qui se déplace, mange et perd de l'énergie |
-| E3 | `EtreVivant`, `Animal`, puis `Lapin` et `Renard` |
+| E3 | `LivingBeing`, `Animal`, puis `Rabbit` et `Fox` |
 | E4 | Chaque espèce agit à sa façon à chaque tour |
 | E5 | Qui peut manger qui |
 | E6 | Reproduction et gènes hérités avec mutation |

@@ -19,8 +19,8 @@ Tu peux écrire du code sans restriction pour ce qui n'est pas une étape d'appr
 
 ## Conventions du projet
 
-- Code, noms et documentation en français.
+- Identifiants du code en anglais (classes, méthodes, variables, fichiers), selon les conventions C#. Commentaires, documentation `///`, textes affichés et tes explications en français. Utilise le lexique de CONTRIBUTING.md, et signale un nom en français ou un mélange des deux langues lors d'une revue.
 - Documentation `///` sur chaque classe et méthode publique.
 - Un seul `return` par méthode.
-- Tests xUnit dans `tests/Ecosim.Tests`, au format Préparer, Agir, Vérifier.
+- Tests xUnit dans `tests/Ecosim.Tests`, au format Préparer, Agir, Vérifier, nommés `Méthode_Situation_RésultatAttendu` en anglais.
 - Circuit : une issue, une branche, une PR relue par l'autre (voir CONTRIBUTING.md).
