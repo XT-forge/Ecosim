@@ -1,5 +1,7 @@
 # Ecosim
 
+[![CI](https://github.com/XT-forge/Ecosim/actions/workflows/ci.yml/badge.svg)](https://github.com/XT-forge/Ecosim/actions/workflows/ci.yml)
+
 Simulation d'écosystème en C# : une grille où l'herbe pousse, des herbivores la mangent, des prédateurs les chassent. Chaque animal a une énergie, se déplace, se reproduit et meurt. Plus tard, les petits héritent des gènes de leurs parents (vitesse, vision) avec de légères mutations, et l'évolution apparaît toute seule.
 
 Le projet sert aussi de fil rouge pour apprendre le C# et la programmation objet, de zéro. Les leçons sont dans le dépôt [Ecosim-Cours](https://github.com/XT-forge/Ecosim-Cours).
