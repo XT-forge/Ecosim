@@ -25,3 +25,4 @@ Ce que ça apporte, ce que ça coûte.
 | N° | Titre | Statut |
 |---|---|---|
 | [0001](0001-csharp-console-dotnet10.md) | C# en console, sur .NET 10 | accepté |
+| [0002](0002-identifiants-en-anglais.md) | Identifiants en anglais, commentaires en français | accepté |

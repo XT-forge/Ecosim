@@ -38,7 +38,7 @@ dotnet test
 |---|---|
 | E1 | Une grille où l'herbe pousse, affichée en console |
 | E2 | Un lapin qui se déplace, mange et perd de l'énergie |
-| E3 | `EtreVivant`, `Animal`, puis `Lapin` et `Renard` |
+| E3 | `LivingBeing`, `Animal`, puis `Rabbit` et `Fox` |
 | E4 | Chaque espèce agit à sa façon à chaque tour |
 | E5 | Qui peut manger qui |
 | E6 | Reproduction et gènes hérités avec mutation |

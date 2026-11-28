@@ -14,7 +14,7 @@
    git pull
    git switch -c 3-grille-herbe
    ```
-3. **Des commits** petits et fréquents, avec un message qui dit ce que fait le commit, au présent : `Ajoute la classe Case`, `Corrige la pousse de l'herbe en bord de grille`.
+3. **Des commits** petits et fréquents, avec un message qui dit ce que fait le commit, au présent : `Ajoute la classe Cell`, `Corrige la pousse de l'herbe en bord de grille`.
 4. **Une PR** vers `main`, dont la description ferme l'issue de la branche (`Closes #3`). On remplit le modèle de PR.
 5. **Une revue** par l'autre, avec au moins une approbation.
 6. **La fusion** une fois la revue approuvée, les conversations résolues et la CI au vert.
@@ -34,12 +34,40 @@ Le contrôle `conventions` refuse une PR si la branche ne suit pas le format `<n
 
 ## Règles de code
 
-- Code et documentation en français (noms de classes, méthodes, commentaires).
-- Chaque classe et chaque méthode publique a un commentaire de documentation `///`.
+- **Le code en anglais, les commentaires en français.** Tous les identifiants (classes, interfaces, méthodes, propriétés, variables, paramètres, fichiers de code, projets) sont en anglais. Les commentaires, la documentation `///` et les textes affichés à l'écran sont en français. Voir [ADR 0002](docs/adr/0002-identifiants-en-anglais.md).
+- Conventions de nommage C# : `PascalCase` pour les classes, méthodes, propriétés et constantes, `camelCase` pour les variables locales et les paramètres, `_camelCase` pour les champs privés, `I` devant le nom d'une interface. Une méthode commence par un verbe (`Move`, `CountGrass`), un booléen se lit comme une question (`IsAlive`, `HasEaten`).
+- Chaque classe et chaque méthode publique a un commentaire de documentation `///`, en français.
 - Un seul `return` par méthode.
 - Pas de nombres magiques : une valeur qui a un sens porte un nom (constante ou paramètre).
 - Les principes SOLID s'appliquent au fil des étapes (voir les leçons).
-- Toute règle du jeu a un test.
+- Toute règle du jeu a un test. Le nom d'un test suit le format `Méthode_Situation_RésultatAttendu`, en anglais : `Eat_WhenGrassOnCell_GainsEnergy`.
+
+## Lexique de la simulation
+
+Pour que nous utilisions tous les deux les mêmes mots dans le code :
+
+| En français | Dans le code |
+|---|---|
+| monde | `World` |
+| grille, case | `Grid`, `Cell` |
+| tour (de simulation) | `Turn` |
+| largeur, hauteur | `Width`, `Height` |
+| être vivant | `LivingBeing` |
+| herbe | `Grass` |
+| animal, lapin, renard | `Animal`, `Rabbit`, `Fox` |
+| énergie | `Energy` |
+| se déplacer, manger, agir | `Move`, `Eat`, `Act` |
+| est vivant | `IsAlive` |
+| mangeable, valeur nutritive | `IEdible`, `NutritionalValue` |
+| se reproduire, petit | `Reproduce`, `offspring` |
+| génome, gène, mutation | `Genome`, `Gene`, `Mutate` |
+| vitesse, vision | `Speed`, `Vision` |
+| statistiques | `Statistics` |
+| paramètres (fichier) | `Settings` (`settings.json`) |
+| affichage | `Display`, `IDisplay` |
+| domaine (projet) | `Ecosim.Domain` |
+
+Un mot manque ? On choisit ensemble le mot anglais, et on l'ajoute ici dans la même PR.
 
 ## Avant d'ouvrir une PR
 
