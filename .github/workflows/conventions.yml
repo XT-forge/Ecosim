@@ -1,0 +1,32 @@
+name: Conventions
+
+# Vérifie les conventions du dépôt sur chaque PR :
+#   - la branche s'appelle <numéro d'issue>-<description>, par exemple 3-grille-herbe ;
+#   - la description de la PR ferme cette même issue (Closes #3).
+# Ce contrôle est obligatoire pour fusionner (règle sur main).
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  conventions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le nom de la branche et le lien vers l'issue
+        env:
+          BRANCHE: ${{ github.head_ref }}
+          CORPS: ${{ github.event.pull_request.body }}
+        run: |
+          code=0
+          numero="$(printf '%s' "$BRANCHE" | sed -nE 's/^([0-9]+)-[a-z0-9][a-z0-9._-]*$/\1/p')"
+          if [ -z "$numero" ]; then
+            echo "::error::La branche « $BRANCHE » ne suit pas la convention <numéro d'issue>-<description en minuscules>, par exemple 3-grille-herbe. Le plus simple : créer la branche depuis l'issue, bouton « Create a branch »."
+            code=1
+          elif ! printf '%s' "$CORPS" | grep -qiE "(close[sd]?|fix(e[sd])?|resolve[sd]?) #$numero([^0-9]|\$)"; then
+            echo "::error::La description de la PR doit contenir « Closes #$numero », l'issue de la branche « $BRANCHE »."
+            code=1
+          else
+            echo "Branche « $BRANCHE » liée à l'issue #$numero : conventions respectées."
+          fi
+          exit $code
